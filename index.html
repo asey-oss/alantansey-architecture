@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alan Tansey Architecture</title>
+<meta name="description" content="Alan Tansey Architecture is a New York studio designing apartment renovations, townhouses and small interiors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: photographs at full measure, framed by a drawing title block — hairline rules, mono labels, expanded caps. */
+:root{
+  --paper:#F3F3F1;
+  --ink:#151617;
+  --mute:#6C6E70;
+  --rule:#D3D4D2;
+  --accent:#23406B;   /* the blue that recurs in the work */
+  --panel:#E8E9E6;
+  --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --gutter:clamp(16px,3.2vw,44px);
+  --step-0:clamp(15px,0.35vw + 14px,17px);
+  --step-1:clamp(18px,0.6vw + 15px,22px);
+  --step-2:clamp(24px,1.6vw + 16px,38px);
+  --step-3:clamp(32px,3.4vw + 16px,72px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:var(--step-0);line-height:1.55;font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.wrap{padding-inline:var(--gutter)}
+.measure{max-width:64ch}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px var(--gutter)}
+.mark{font-family:var(--display);font-variation-settings:"wdth" 125;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:14px;line-height:1.15;text-decoration:none}
+.mark{display:inline-block}
+.mark span{display:block;width:max-content;white-space:nowrap}
+.mark .l2{font-weight:400;color:var(--mute)}
+nav ul{display:flex;gap:clamp(14px,2.4vw,36px);list-style:none;margin:0;padding:0}
+nav a{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+nav a:hover{border-bottom-color:var(--ink)}
+nav a[aria-current="page"]{border-bottom-color:var(--accent);color:var(--accent)}
+@media (max-width:560px){.bar{flex-direction:column;align-items:flex-start;gap:10px}}
+
+/* Hero */
+.hero{position:relative}
+.hero img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 55%}
+@media (max-width:700px){.hero img{aspect-ratio:4/5}}
+.thesis{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);padding:clamp(40px,7vw,110px) var(--gutter) clamp(36px,5vw,80px);border-bottom:1px solid var(--rule)}
+.thesis h1{grid-column:1/11;font-size:var(--step-3);font-variation-settings:"wdth" 112;font-weight:450;letter-spacing:-.01em}
+.thesis h1 em{font-style:normal;color:var(--accent)}
+.thesis .aside{grid-column:1/7;color:var(--mute);font-size:var(--step-1);line-height:1.45}
+.thesis .cap{grid-column:9/13;align-self:end}
+@media (max-width:800px){.thesis h1,.thesis .aside,.thesis .cap{grid-column:1/-1}}
+
+/* Section heads */
+.shead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px var(--gutter);border-bottom:1px solid var(--rule)}
+.shead h2{font-size:14px;font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.shead a{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+/* Featured projects (home) */
+.features{display:grid;gap:clamp(40px,6vw,96px);padding:clamp(28px,4vw,56px) var(--gutter) clamp(56px,8vw,120px)}
+.feature{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);text-decoration:none;align-items:end}
+.feature figure{margin:0;grid-column:1/9;overflow:hidden}
+.feature img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.feature:hover img{transform:scale(1.02)}
+.feature .tb{grid-column:9/13}
+.feature:nth-child(even) figure{grid-column:5/13;grid-row:1}
+.feature:nth-child(even) .tb{grid-column:1/5;grid-row:1}
+.feature h3{font-size:var(--step-2);font-variation-settings:"wdth" 108;margin-bottom:18px}
+.feature .more{margin-top:18px;display:inline-block;border-bottom:1px solid var(--ink)}
+@media (max-width:800px){.feature figure,.feature:nth-child(even) figure,.feature .tb,.feature:nth-child(even) .tb{grid-column:1/-1;grid-row:auto}}
+
+/* Title block */
+.titleblock{display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.titleblock div{display:contents}
+.titleblock dt,.titleblock dd{margin:0;padding:8px 0;border-bottom:1px solid var(--rule)}
+.titleblock dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-right:20px}
+.titleblock dd{font-size:15px;font-variant-numeric:tabular-nums}
+.titleblock div:last-child dt,.titleblock div:last-child dd{border-bottom:0}
+
+/* Services teaser + strips */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule)}
+.trio article{padding:clamp(24px,3vw,40px) var(--gutter);border-right:1px solid var(--rule);display:grid;gap:12px;align-content:start}
+.trio article:last-child{border-right:0}
+.trio h3{font-size:var(--step-1);font-variation-settings:"wdth" 108}
+.trio p{color:var(--mute)}
+@media (max-width:800px){.trio{grid-template-columns:1fr}.trio article{border-right:0;border-bottom:1px solid var(--rule)}}
+
+.cta{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);padding:clamp(56px,8vw,120px) var(--gutter);background:var(--ink);color:var(--paper)}
+.cta h2{grid-column:1/9;font-size:var(--step-3);font-variation-settings:"wdth" 112;font-weight:450}
+.cta .act{grid-column:9/13;align-self:end;display:grid;gap:16px}
+.cta p{color:#B9BBBC}
+.btn{display:inline-flex;align-items:center;gap:10px;justify-self:start;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:14px 20px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.btn:hover{background:var(--paper);color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+@media (max-width:800px){.cta h2,.cta .act{grid-column:1/-1}}
+
+/* Work index */
+.index{list-style:none;margin:0;padding:0}
+.index li{border-bottom:1px solid var(--rule)}
+.index a{display:grid;grid-template-columns:56px 2.2fr 1.4fr 1.6fr 64px;gap:16px;align-items:center;padding:18px var(--gutter);text-decoration:none;position:relative}
+.index a:hover{background:var(--panel)}
+.index .no{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.index .nm{font-family:var(--display);font-variation-settings:"wdth" 110;font-size:var(--step-1);font-weight:500}
+.index .yr{font-variant-numeric:tabular-nums;text-align:right}
+.index .loc,.index .typ{color:var(--mute)}
+.index .thumb{display:none}
+.index-head{display:grid;grid-template-columns:56px 2.2fr 1.4fr 1.6fr 64px;gap:16px;padding:10px var(--gutter);border-bottom:1px solid var(--ink);color:var(--mute)}
+.index-head span:last-child{text-align:right}
+.preview{position:fixed;right:var(--gutter);bottom:var(--gutter);width:min(34vw,460px);pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;z-index:5}
+.preview.on{opacity:1;transform:none}
+.preview img{width:100%;aspect-ratio:4/3;object-fit:cover}
+@media (max-width:800px){
+  .index-head{display:none}
+  .index a{grid-template-columns:1fr auto;row-gap:2px}
+  .index .loc{order:2}.index .yr{order:3}.index .typ{order:4;grid-column:1/-1}
+  .index .thumb{display:block;grid-column:1/-1;margin-bottom:10px}
+  .index .thumb img{aspect-ratio:3/2;object-fit:cover;width:100%}
+  .index .no{display:none}
+  .index .nm{grid-column:1/-1}
+  .preview{display:none}
+}
+
+
+/* Work cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(36px,4vw,64px) var(--gutter);padding:0 var(--gutter) clamp(56px,8vw,120px)}
+.card{text-decoration:none;display:grid;gap:14px;align-content:start}
+.card figure{margin:0;overflow:hidden;background:var(--panel)}
+.card img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.025)}
+.card-meta{display:grid;grid-template-columns:40px 1fr auto;column-gap:12px;row-gap:2px;align-items:baseline;border-top:1px solid var(--ink);padding-top:12px}
+.card-meta .no{color:var(--mute)}
+.card-meta h2{font-size:var(--step-1);font-variation-settings:"wdth" 110;font-weight:500}
+.card-meta .yr{font-variant-numeric:tabular-nums;color:var(--ink);font-size:15px}
+.card-meta .sub{grid-column:2/-1;color:var(--mute);font-size:15px}
+.card:hover h2{color:var(--accent)}
+@media (max-width:700px){.cards{grid-template-columns:1fr}}
+/* Project page */
+.phead{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);padding:clamp(32px,5vw,72px) var(--gutter) clamp(28px,4vw,56px)}
+.phead h1{grid-column:1/-1;font-size:var(--step-3);font-variation-settings:"wdth" 115;font-weight:450;margin-bottom:clamp(12px,2vw,28px)}
+.phead .titleblock{grid-column:1/5}
+.phead .text{grid-column:6/12;display:grid;gap:1em;font-size:var(--step-1);line-height:1.5}
+@media (max-width:800px){.phead .titleblock,.phead .text{grid-column:1/-1}}
+.plates{display:grid;gap:clamp(12px,1.6vw,24px);padding:0 var(--gutter) clamp(48px,6vw,96px)}
+.plates figure{margin:0}
+.plates .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,24px)}
+.plates .solo{width:min(100%,62%);margin-inline:auto}
+@media (max-width:700px){.plates .pair{grid-template-columns:1fr}.plates .solo{width:100%}}
+.next{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(28px,4vw,48px) var(--gutter);border-top:1px solid var(--ink);text-decoration:none}
+.next .nm{font-family:var(--display);font-variation-settings:"wdth" 115;font-size:var(--step-2)}
+.next:hover .nm{color:var(--accent)}
+
+/* Text pages */
+.page{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);padding:clamp(32px,5vw,72px) var(--gutter)}
+.page > h1{grid-column:1/-1;font-size:var(--step-3);font-variation-settings:"wdth" 115;font-weight:450;margin-bottom:clamp(8px,2vw,24px)}
+.lede{grid-column:1/9;font-size:var(--step-2);font-variation-settings:"wdth" 104;line-height:1.25;font-weight:400}
+@media (max-width:800px){.lede{grid-column:1/-1}}
+.rows{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);padding:clamp(20px,2.6vw,32px) var(--gutter);border-bottom:1px solid var(--rule)}
+.row .k{grid-column:1/4;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-top:.35em}
+.row h3{grid-column:4/8;font-size:var(--step-1);font-variation-settings:"wdth" 108}
+.row > p,.row > .body{grid-column:8/13;color:var(--ink)}
+.row .body{display:grid;gap:.8em}
+@media (max-width:900px){.row .k{grid-column:1/-1}.row h3{grid-column:1/-1}.row > p,.row > .body{grid-column:1/-1}}
+
+.phases{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.phases li{list-style:none;padding:22px 18px 28px;border-right:1px solid var(--rule);display:grid;gap:10px;align-content:start}
+.phases li:first-child{padding-left:var(--gutter)}
+.phases li:last-child{border-right:0;padding-right:var(--gutter)}
+.phases .n{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.phases h3{font-size:17px;font-variation-settings:"wdth" 106}
+.phases p{font-size:14px;color:var(--mute);line-height:1.5}
+.phases{margin:0;padding:0}
+@media (max-width:1000px){.phases{grid-template-columns:repeat(2,1fr)}.phases li,.phases li:first-child,.phases li:last-child{padding:20px var(--gutter);border-bottom:1px solid var(--rule)}.phases li:nth-child(even){border-right:0}}
+@media (max-width:560px){.phases{grid-template-columns:1fr}.phases li{border-right:0}}
+
+details{border-bottom:1px solid var(--rule)}
+details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:20px var(--gutter);font-size:var(--step-1);font-variation-settings:"wdth" 106}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-family:var(--mono);color:var(--mute)}
+details[open] summary::after{content:"–"}
+details .ans{padding:0 var(--gutter) 24px;max-width:calc(64ch + 2 * var(--gutter));color:var(--ink)}
+
+.studio-img{grid-column:1/6}
+.studio-img img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.studio-text{grid-column:7/13;display:grid;gap:1em;align-content:start;font-size:var(--step-1);line-height:1.5}
+@media (max-width:800px){.studio-img,.studio-text{grid-column:1/-1}}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);padding:0 var(--gutter) clamp(56px,8vw,110px)}
+.contact aside{grid-column:1/5;display:grid;gap:24px;align-content:start}
+.contact form{grid-column:6/13;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+@media (max-width:800px){.contact aside,.contact form{grid-column:1/-1}.contact form{grid-template-columns:1fr}}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+input,select,textarea{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 0;border-radius:0;width:100%}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+textarea{min-height:140px;resize:vertical}
+.done{grid-column:1/-1;border:1px solid var(--ink);padding:24px;display:grid;gap:14px}
+.done[hidden]{display:none}
+.done pre{white-space:pre-wrap;font-family:var(--mono);font-size:13px;background:var(--panel);padding:16px;margin:0}
+.done .acts{display:flex;gap:12px;flex-wrap:wrap}
+
+footer{border-top:1px solid var(--ink);padding:28px var(--gutter) 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter);font-size:14px}
+footer .mono{color:var(--mute);margin-bottom:8px;display:block}
+footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
+@media (max-width:800px){footer{grid-template-columns:1fr 1fr}}
+
+main{min-height:60vh}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="mark" href="#" aria-label="Alan Tansey Architecture, home"><span class="l1">Alan Tansey</span><span class="l2">Architecture</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work" data-nav="work">Work</a></li>
+        <li><a href="#services" data-nav="services">Services</a></li>
+        <li><a href="#studio" data-nav="studio">Studio</a></li>
+        <li><a href="#contact" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer>
+  <div><span class="mono">Studio</span>Alan Tansey Architecture<br>New York, NY</div>
+  <div><span class="mono">Inquiries</span><a href="mailto:architecture@alantansey.com" class="email">architecture@alantansey.com</a></div>
+  <div><span class="mono">Photography</span><a href="https://www.alantansey.com">alantansey.com</a></div>
+  <div><span class="mono">&copy; <span id="yr"></span></span>Alan Tansey Architecture</div>
+</footer>
+
+<div class="preview" id="preview" aria-hidden="true"><img alt=""></div>
+
+<script>
+const EMAIL = "architecture@alantansey.com";
+
+const PROJECTS = [
+  {
+    slug:"jackson-heights-loft", name:"Jackson Heights Loft", location:"Jackson Heights, Queens",
+    type:"Apartment renovation", year:"2023", cover:4, card:1, hero:1,
+    scope:"Architecture, interiors, millwork",
+    count:12, v:[0,1,1,0,0,1,1,0,0,1,1,1],
+    text:[
+      "A prewar apartment opened up around its best features: a long run of multi-pane windows and the original brick wall.",
+      "A continuous white-oak cabinet runs beneath the windows, hiding the radiators and storage before turning the corner as a deep window seat. The kitchen sits in a cobalt-blue volume with a marble backsplash and an island that faces the living room. A home office and bedroom are fitted with built-in oak and painted wardrobes, so the rooms stay clear."
+    ],
+    alts:["Living and dining room with brick wall and long window wall","Corner window seat in white oak","Cobalt-blue kitchen with marble backsplash","Living room with leather sofa below the windows","Kitchen seen from the dining table","Kitchen island with walnut stools","Home office with oak desk and wardrobe","Home office with built-in desk under the window","Bedroom with green built-in wardrobe","Bedroom looking out to the hall","Reading corner with sculptural chair","Hallway with paper lantern"]
+  },
+  {
+    slug:"east-village-micro", name:"East Village Micro", location:"East Village, Manhattan",
+    type:"Studio apartment", year:"2025", cover:1, hero:1,
+    scope:"Architecture, interiors, millwork",
+    count:10, v:[0,1,1,0,0,1,1,1,1,1],
+    text:[
+      "A studio apartment planned to live like a much larger home.",
+      "One wall does the work: a blue kitchen with galvanized steel counters and an integrated sink, and a fold-down bed framed by open shelving and a small desk. With the bed up, the room becomes a living and dining space. A curved ceiling cove brings soft light to the middle of the room, and the bath is finished in white marble with brass fittings.",
+      'The millwork is maple-faced Baltic birch plywood, hand-finished with natural wood waxes by <a href="https://boxco.studio/plywood-kitchen-cabinets/">Boxco</a>.'
+    ],
+    alts:["Kitchen and fold-down bed wall","View down the apartment toward the windows","Entry with built-in closets","Kitchen with blue plywood cabinets","Fold-down bed open between shelving","Bed niche with plywood bookshelves","Tall blue cabinet beside the shelving","Integrated galvanized steel sink with brass faucet","Marble bathroom sink with brass fittings","Bathroom with glass shower and marble vanity"]
+  },
+  {
+    slug:"houk-gallery", name:"Houk Gallery", location:"Fifth Avenue, Manhattan",
+    type:"Gallery interior", year:"2025", cover:1, hero:1,
+    scope:"Architecture, interiors",
+    count:8, v:[0,0,1,1,0,0,0,1],
+    text:[
+      "A photography gallery and viewing room organized as a sequence of framed openings.",
+      "Deep oak-lined portals mark the passage from room to room and line up on a single axis toward the street windows. The walls are kept quiet for the work, lit by track lights and recessed coves, and a library wall of flat files and shelves holds the gallery's books and prints.",
+      'Lighting design by <a href="https://www.station22.studio/">Station 22 Studio</a>.'
+    ],
+    alts:["Axial view through oak portals","Viewing room facing the street windows","Oak portal into the gallery","Library wall with flat files","Viewing room with lounge chairs","Gallery room with picture ledge","Picture ledge and street windows","Library and lounge chairs"]
+  },
+  {
+    slug:"tivoli-residence", name:"Tivoli Residence", location:"Tivoli, New York",
+    type:"Kitchen & bath renovation", year:"2027", status:"In progress", cover:1, hero:1,
+    scope:"Architecture, interiors, millwork", credit:"Renderings, Alan Tansey Architecture",
+    count:7, v:[0,0,0,0,0,0,0],
+    text:[
+      "A new kitchen and primary bathroom for a historic brick house in the Hudson Valley.",
+      "The kitchen is organized around an oval island with a marble top and curved oak base, with paneled oak cabinets and subway tile around the room and an informal dining table in the bay. Upstairs, the bathroom pairs white subway tile and marble trim with twin pedestal sinks, a freestanding tub and a walk-in shower, with oak doors leading to the closets."
+    ],
+    alts:["Kitchen with oval marble island and dining bay","Kitchen looking toward the range wall","Kitchen plan view from above","Bathroom with twin pedestal sinks","Bathroom looking toward the bedroom door","Bathroom with freestanding tub and doorway","Freestanding tub and walk-in shower"]
+  },
+  {
+    slug:"christopher-farr-showroom", name:"Christopher Farr Showroom", location:"New York, NY",
+    type:"Showroom interior", year:"2022", cover:1, credit:false,
+    scope:"Architecture, interiors, millwork",
+    count:15, v:[0,0,1,1,0,0,1,1,0,1,1,1,1,1,1],
+    text:[
+      "A New York showroom for a rug and textile company, built almost entirely in white oak.",
+      "Floor-to-ceiling oak shelving lines the room. Square cubbies hold folded samples, and rugs hang over oak pegs so the collection reads as one wall of color. A long table runs down the center for meetings with designers, low oak-edged plinths by the windows show full-size rugs in daylight, and hinged panels at the base of the shelving hide storage. A built-in oak bench sits in a quiet corner."
+    ],
+    alts:["Showroom with oak shelving and plinths below the bay windows","Long meeting table between walls of shelving","Oak cubbies with folded samples","Rug wall above a work table","Oak work table and chairs before the rug wall","Shelving wall of folded samples","Oak desk on a striped rug by the windows","Rug plinth by the windows","Low shelving wall with rug samples","Rugs hanging over oak pegs","Oak shelf detail with samples","Corner of the oak meeting table","Hinged oak panel open at the base of the shelving","Built-in oak bench with upholstered cushion","Afternoon light on oak and a striped rug"]
+  }
+];
+
+const DIMS = {"jackson-heights-loft":[[3000,2250],[2250,3000],[2250,3000],[3000,2250],[3000,2250],[2250,3000],[2250,3000],[3000,2250],[3000,2250],[2250,3000],[2250,3000],[2250,3000]],"east-village-micro":[[3000,2250],[2250,3000],[2250,3000],[3000,2250],[3000,2250],[2250,3000],[2250,3000],[2250,3000],[2250,3000],[2250,3000]],"tivoli-residence":[[4869,3066],[4864,3068],[4551,2766],[3330,1915],[3330,1915],[3330,1915],[3330,1915]],"christopher-farr-showroom":[[4501,3000],[4500,3000],[2400,3000],[2400,3000],[4500,3000],[4500,3000],[2400,3000],[2400,3000],[4500,3000],[2400,3000],[2400,3000],[2400,3000],[2400,3000],[2400,3000],[2000,3000]],"houk-gallery":[[3000,1995],[3000,2256],[2143,3000],[2400,3000],[3000,2224],[3000,2000],[3000,2362],[2318,3000]]};
+const pad = n => String(n).padStart(2,"0");
+function src(p,n,w){return `img/${p.slug}-${pad(n)}-${w}.webp`}
+function pic(p,n,sizes,cls="",eager=false){
+  const alt = p.alts[n-1] || p.name;
+  const [w,h] = DIMS[p.slug][n-1];
+  return `<img ${cls?`class="${cls}"`:""} width="${w}" height="${h}" src="${src(p,n,1600)}" srcset="${src(p,n,800)} 800w, ${src(p,n,1600)} 1600w, ${src(p,n,2400)} 2400w" sizes="${sizes}" alt="${alt} — ${p.name}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;
+}
+function titleblock(p,i){
+  return `<dl class="titleblock">
+    <div><dt>Project</dt><dd>${pad(i+1)} — ${p.name}</dd></div>
+    <div><dt>Location</dt><dd>${p.location}</dd></div>
+    <div><dt>Type</dt><dd>${p.type}</dd></div>
+    <div><dt>Scope</dt><dd>${p.scope}</dd></div>
+    <div><dt>${p.status?"Completion":"Completed"}</dt><dd>${p.year}${p.status?` · ${p.status}`:""}</dd></div>
+    ${p.credit===false?"":`<div><dt>${p.credit?"Images":"Photography"}</dt><dd>${p.credit||"Alan Tansey"}</dd></div>`}
+  </dl>`;
+}
+
+const views = {
+  home(){
+    const hp = PROJECTS[0];
+    return `
+    <section class="hero">${pic(hp,1,"100vw","",true)}</section>
+    <section class="thesis">
+      <h1>Apartments, townhouses and small interiors in New York, <em>designed to be lived in and built to be looked at.</em></h1>
+      <p class="aside">Alan Tansey Architecture is a small studio that plans, details and sees through renovations across the five boroughs, from studio apartments to galleries.</p>
+      <p class="cap mono">Above: ${hp.name}, ${hp.location}</p>
+    </section>
+    <div class="shead"><h2>Selected work</h2><a href="#work">Full index</a></div>
+    <section class="features">
+      ${PROJECTS.map((p,i)=>`
+        <a class="feature" href="#${p.slug}">
+          <figure>${pic(p,p.cover,"(max-width:800px) 100vw, 66vw")}</figure>
+          <div class="tb"><h3>${p.name}</h3>${titleblock(p,i)}<span class="more mono">View project</span></div>
+        </a>`).join("")}
+    </section>
+    <div class="shead"><h2>What the studio does</h2><a href="#services">Services &amp; process</a></div>
+    <section class="trio">
+      <article><span class="mono">01</span><h3>Apartment renovations</h3><p>Co-op and condo renovations, including alteration agreements, board submissions and Department of Buildings filings.</p></article>
+      <article><span class="mono">02</span><h3>Townhouses &amp; small buildings</h3><p>Brownstone renovations, rear additions and condo conversions, with Landmarks approvals where the building requires them.</p></article>
+      <article><span class="mono">03</span><h3>Interiors &amp; millwork</h3><p>Built-in cabinetry, kitchens and baths drawn to the inch, so storage disappears and small rooms work harder.</p></article>
+    </section>
+    ${cta()}`;
+  },
+  work(){
+    return `
+    <section class="page"><h1>Work</h1></section>
+    <section class="cards">
+      ${PROJECTS.map((p,i)=>`
+        <a class="card" href="#${p.slug}">
+          <figure>${pic(p,p.card||p.cover,"(max-width:700px) 100vw, 50vw")}</figure>
+          <div class="card-meta">
+            <span class="no mono">${pad(i+1)}</span>
+            <h2>${p.name}</h2>
+            <span class="yr">${p.year}${p.status?` · ${p.status}`:""}</span>
+            <span class="sub">${p.location} · ${p.type}</span>
+          </div>
+        </a>`).join("")}
+    </section>
+    ${cta()}`;
+  },
+  services(){
+    return `
+    <section class="page"><h1>Services</h1>
+      <p class="lede">Most of our work is the renovation of homes people already live in, where the constraints of an old building, a co-op board or a tight footprint shape the design.</p>
+    </section>
+    <section class="rows">
+      <div class="row"><span class="k">Residential</span><h3>Apartment renovations</h3><div class="body"><p>Kitchens, baths, combinations and full gut renovations in co-ops and condos. We prepare the drawings your building's alteration agreement asks for, meet with the managing agent and the building's architect, and file with the Department of Buildings.</p></div></div>
+      <div class="row"><span class="k">Residential</span><h3>Townhouses &amp; brownstones</h3><div class="body"><p>Restorations, rear additions, new stairs and full-house renovations. In historic districts we prepare the Landmarks Preservation Commission application alongside the building permit.</p></div></div>
+      <div class="row"><span class="k">Residential</span><h3>Small buildings &amp; conversions</h3><div class="body"><p>Two- to four-family houses, condo conversions and changes of use, including the code and zoning analysis needed before design starts.</p></div></div>
+      <div class="row"><span class="k">Commercial</span><h3>Galleries &amp; small interiors</h3><div class="body"><p>Galleries, showrooms and offices where light, proportion and the display of objects matter.</p></div></div>
+      <div class="row"><span class="k">Included</span><h3>Photography of the finished work</h3><div class="body"><p>Alan photographs completed projects himself, so every client receives a professional set of images of their home.</p></div></div>
+    </section>
+    <div class="shead"><h2>How a project runs</h2><span class="mono">Six phases</span></div>
+    <ol class="phases">
+      <li><span class="n">01</span><h3>First visit</h3><p>We walk the space, talk through goals and budget, and follow up with a written proposal.</p></li>
+      <li><span class="n">02</span><h3>Survey &amp; schematic design</h3><p>Existing conditions are measured and drawn, then two or three layout options are compared.</p></li>
+      <li><span class="n">03</span><h3>Design development</h3><p>One direction is refined: materials, lighting, cabinetry, fixtures and an early cost check.</p></li>
+      <li><span class="n">04</span><h3>Documents &amp; approvals</h3><p>Construction drawings, board submissions and DOB or Landmarks filings.</p></li>
+      <li><span class="n">05</span><h3>Bidding</h3><p>We send the drawings to contractors, compare the bids line by line and help you choose.</p></li>
+      <li><span class="n">06</span><h3>Construction</h3><p>Regular site visits, shop-drawing review and answers to the contractor's questions through completion.</p></li>
+    </ol>
+    <div class="shead"><h2>Common questions</h2></div>
+    <section>
+      <details><summary>Do I need an architect for my apartment renovation?</summary><div class="ans"><p>If the work moves plumbing, touches walls or involves gas, the city will usually require permit drawings filed by a licensed professional, and most co-op and condo boards ask for drawings before they approve any work. A cosmetic refresh often needs neither. We can tell you which applies after a first visit.</p></div></details>
+      <details><summary>How are fees set?</summary><div class="ans"><p>Smaller, well-defined projects usually get a fixed fee. Larger renovations are billed as a percentage of construction cost or hourly against a budget. Either way, you receive a written proposal with the phases and deliverables before any work starts.</p></div></details>
+      <details><summary>How long does a renovation take?</summary><div class="ans"><p>Design and approvals typically take longer than people expect, especially in co-ops and landmarked buildings, where board and Commission reviews set the pace. We map out a realistic schedule for your building at the start.</p></div></details>
+      <details><summary>Do you work with a particular contractor?</summary><div class="ans"><p>No. We bid each project to contractors suited to its size and type, and can recommend builders we have worked with.</p></div></details>
+    </section>
+    ${cta()}`;
+  },
+  studio(){
+    const p = PROJECTS[1];
+    return `
+    <section class="page"><h1>Studio</h1>
+      <figure class="studio-img" style="margin:0">${pic(p,2,"(max-width:800px) 100vw, 40vw")}</figure>
+      <div class="studio-text">
+        <p>Alan Tansey Architecture is a New York practice led by Alan Tansey, a licensed architect in the State of New York who also works as an architectural and interiors photographer.</p>
+        <p>Before starting the studio, Alan spent more than a decade in New York offices. At Michael K Chen Architecture he led the complete renovation of a 9,000-square-foot historic townhouse on the Upper East Side from concept design through construction administration, and worked on transforming apartments and micro-housing. He was later a senior designer and project architect at BIG.</p>
+        <p>Since 2007 he has photographed the work of New York architects, designers and institutions for clients including The New York Times, Metropolis, MoMA PS1 and the Storefront for Art and Architecture. Years of studying finished rooms through a lens inform how the studio designs: where daylight falls in the afternoon, how a room reads from its doorway, and which details are seen up close and lived with every day.</p>
+        <p>The studio works on apartments, townhouses and small commercial interiors across the city, and keeps its project list short so that Alan is involved in every project from the first visit to the last site walk.</p>
+        <p>See Alan's photography at <a href="https://www.alantansey.com/">alantansey.com</a></p>
+      </div>
+    </section>
+    <div class="shead"><h2>Alan Tansey</h2><span class="mono">Architect, NYS licensed</span></div>
+    <section class="rows">
+      <div class="row"><span class="k">Licensure</span><h3>Registered Architect</h3><div class="body"><p>State of New York</p></div></div>
+      <div class="row"><span class="k">Education</span><h3>Columbia University GSAPP</h3><div class="body"><p>Master of Science in Advanced Architectural Design, 2007</p></div></div>
+      <div class="row"><span class="k">Education</span><h3>Kent State University</h3><div class="body"><p>Bachelor of Architecture, cum laude, 2006</p></div></div>
+      <div class="row"><span class="k">2015–2017</span><h3>BIG</h3><div class="body"><p>Senior designer and project architect. <a href="https://big.dk/projects/king-toronto-residences-3396">KING Toronto</a>, a mixed-use development and rezoning in Toronto; stadium proposals in <a href="https://big.dk/projects/washington-football-stadium-6043">Washington, D.C.</a> and Barcelona.</p></div></div>
+      <div class="row"><span class="k">2012–2015</span><h3>Michael K Chen Architecture</h3><div class="body"><p>Senior designer and project manager. Led a 9,000 sf <a href="https://mkca.com/projects/upper-east-side-townhouse/">historic townhouse renovation on the Upper East Side</a> from concept through construction; transforming apartments in New York; a micro-housing proposal in Jersey City.</p></div></div>
+      <div class="row"><span class="k">2011</span><h3>Ennead Architects</h3><div class="body"><p>Designer on NYU Langone Medical Center and its cogeneration plant, Manhattan.</p></div></div>
+      <div class="row"><span class="k">2008–2011</span><h3>Populous</h3><div class="body"><p>Concept design and design development for stadiums including <a href="https://populous.com/showcases/estadio-bbva-bancomer">Estadio BBVA</a> in Monterrey, <a href="https://populous.com/showcases/arena-das-dunas">Arena das Dunas</a> in Natal, Brazil, and <a href="https://www.designboom.com/architecture/populous-bbva-compass-stadium-houston-05-30-2014/">BBVA Compass Stadium</a> in Houston, plus competitions in Morocco and Qatar. In 2009, a stint in London at <a href="https://crabstudio.com/">CRAB Studio</a> with Peter Cook and Gavin Robotham.</p></div></div>
+      <div class="row"><span class="k">Since 2007</span><h3>Alan Tansey Photography</h3><div class="body"><p>Architecture, interiors and exhibition photography for New York architects, designers, artists and publications.</p></div></div>
+    </section>
+    ${cta()}`;
+  },
+  contact(){
+    return `
+    <section class="page"><h1>Start a project</h1>
+      <p class="lede">Tell us a little about the space and what you have in mind. We reply within two business days to set up a first visit.</p>
+    </section>
+    <section class="contact">
+      <aside>
+        <div><span class="mono" style="color:var(--mute)">Email</span><p><a href="mailto:${EMAIL}">${EMAIL}</a></p></div>
+        <div><span class="mono" style="color:var(--mute)">Studio</span><p>New York, NY<br>Visits by appointment</p></div>
+      </aside>
+      <form id="inq" novalidate>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="Name" required autocomplete="name"></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="Email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="Phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="f-loc">Neighborhood or address</label><input id="f-loc" name="Location"></div>
+        <div class="field"><label for="f-type">Project type</label>
+          <select id="f-type" name="Project type"><option>Apartment renovation</option><option>Townhouse or brownstone</option><option>Small building or conversion</option><option>Commercial interior</option><option>Not sure yet</option></select></div>
+        <div class="field"><label for="f-bldg">Building</label>
+          <select id="f-bldg" name="Building"><option>Co-op</option><option>Condo</option><option>Townhouse</option><option>Rental</option><option>Commercial</option><option>Other</option></select></div>
+        <div class="field"><label for="f-budget">Construction budget</label>
+          <select id="f-budget" name="Construction budget"><option>Under $100k</option><option>$100k–$250k</option><option>$250k–$500k</option><option>$500k–$1M</option><option>Over $1M</option><option>Not sure yet</option></select></div>
+        <div class="field"><label for="f-time">Hoping to start</label>
+          <select id="f-time" name="Hoping to start"><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Just exploring</option></select></div>
+        <div class="field full"><label for="f-msg">About the project</label><textarea id="f-msg" name="Message" placeholder="What the space is like now, and what you'd like to change"></textarea></div>
+        <p class="field full" id="f-err" role="alert" style="color:#9B2C2C;min-height:1.2em;font-size:14px"></p>
+        <div class="field full"><button class="btn solid" type="submit">Prepare inquiry</button></div>
+        <div class="done" id="done" hidden>
+          <h3 style="font-size:var(--step-1)">Your inquiry is ready</h3>
+          <p>Send it to <strong>${EMAIL}</strong> from your email, or copy it below.</p>
+          <pre id="summary"></pre>
+          <div class="acts"><a class="btn solid" id="mailto" href="#">Open in email</a><button class="btn" type="button" id="copy">Copy text</button></div>
+        </div>
+      </form>
+    </section>`;
+  }
+};
+
+function cta(){
+  return `<section class="cta">
+    <h2>Have a space you want to change?</h2>
+    <div class="act"><p>Most projects start with a visit to walk through the space together.</p><a class="btn" href="#contact">Start a project</a></div>
+  </section>`;
+}
+
+function project(p){
+  const i = PROJECTS.indexOf(p), nx = PROJECTS[(i+1)%PROJECTS.length];
+  let plates = "", n = 1;
+  while(n <= p.count){
+    const v = p.v[n-1];
+    if(v && n < p.count && p.v[n]){ plates += `<div class="pair"><figure>${pic(p,n,"(max-width:700px) 100vw, 50vw")}</figure><figure>${pic(p,n+1,"(max-width:700px) 100vw, 50vw")}</figure></div>`; n+=2; }
+    else if(v){ plates += `<figure class="solo">${pic(p,n,"(max-width:700px) 100vw, 62vw")}</figure>`; n++; }
+    else { plates += `<figure>${pic(p,n,"100vw",n===1?"":"",n===1)}</figure>`; n++; }
+  }
+  return `
+  <section class="phead">
+    <h1>${p.name}</h1>
+    ${titleblock(p,i)}
+    <div class="text">${p.text.map(t=>`<p>${t}</p>`).join("")}</div>
+  </section>
+  <section class="plates">${plates}</section>
+  <a class="next" href="#${nx.slug}"><span class="mono">Next project</span><span class="nm">${nx.name}</span></a>`;
+}
+
+const main = document.getElementById("main");
+function route(){
+  const h = location.hash.replace("#","");
+  const p = PROJECTS.find(x=>x.slug===h);
+  const key = p ? "work" : (views[h] ? h : "home");
+  main.innerHTML = p ? project(p) : views[key]();
+  document.title = p ? `${p.name} — Alan Tansey Architecture` : (key==="home" ? "Alan Tansey Architecture" : `${key[0].toUpperCase()+key.slice(1)} — Alan Tansey Architecture`);
+  document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===key) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  window.scrollTo(0,0);
+  wire();
+}
+function wire(){
+  const pv = document.getElementById("preview"), pimg = pv.querySelector("img");
+  document.querySelectorAll("[data-prev]").forEach(a=>{
+    a.addEventListener("mouseenter",()=>{pimg.src=a.dataset.prev;pv.classList.add("on")});
+    a.addEventListener("mouseleave",()=>pv.classList.remove("on"));
+  });
+  pv.classList.remove("on");
+  const f = document.getElementById("inq");
+  if(!f) return;
+  f.addEventListener("submit",e=>{
+    e.preventDefault();
+    const err = document.getElementById("f-err");
+    const name=f.elements["Name"].value.trim(), email=f.elements["Email"].value.trim();
+    if(!name || !/^\S+@\S+\.\S+$/.test(email)){ err.textContent="Please add your name and a valid email address."; return; }
+    err.textContent="";
+    const lines=[...f.elements].filter(el=>el.name && el.value.trim()).map(el=>`${el.name}: ${el.value.trim()}`);
+    const body=lines.join("\n");
+    document.getElementById("summary").textContent=body;
+    document.getElementById("mailto").href=`mailto:${EMAIL}?subject=${encodeURIComponent("Project inquiry from "+name)}&body=${encodeURIComponent(body)}`;
+    const d=document.getElementById("done"); d.hidden=false; d.scrollIntoView({block:"nearest"});
+  });
+  document.getElementById("copy").addEventListener("click",async e=>{
+    try{ await navigator.clipboard.writeText(document.getElementById("summary").textContent); e.target.textContent="Copied"; }
+    catch{ e.target.textContent="Select the text above to copy"; }
+  });
+}
+function fitMark(){
+  const a=document.querySelector(".mark .l1"), b=document.querySelector(".mark .l2");
+  [a,b].forEach(el=>{el.style.letterSpacing="";el.style.marginRight="";});
+  const wa=a.getBoundingClientRect().width, wb=b.getBoundingClientRect().width;
+  const [short,diff]= wa>wb ? [b,wa-wb] : [a,wb-wa];
+  const gaps=short.textContent.length-1;
+  if(gaps<1||diff<0.5) return;
+  const extra=diff/gaps, base=parseFloat(getComputedStyle(short).letterSpacing)||0;
+  short.style.letterSpacing=(base+extra)+"px";
+  short.style.marginRight=(-extra)+"px";
+}
+fitMark();
+document.fonts && document.fonts.ready.then(fitMark);
+window.addEventListener("resize",fitMark);
+document.getElementById("yr").textContent = new Date().getFullYear();
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
