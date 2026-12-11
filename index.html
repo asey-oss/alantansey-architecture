@@ -26,6 +26,7 @@
   --step-1:clamp(18px,0.6vw + 15px,22px);
   --step-2:clamp(24px,1.6vw + 16px,38px);
   --step-3:clamp(32px,3.4vw + 16px,72px);
+  --cta-mute:#B9BBBC;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -102,7 +103,7 @@ nav a[aria-current="page"]{border-bottom-color:var(--accent);color:var(--accent)
 .cta{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);padding:clamp(56px,8vw,120px) var(--gutter);background:var(--ink);color:var(--paper)}
 .cta h2{grid-column:1/9;font-size:var(--step-3);font-variation-settings:"wdth" 112;font-weight:450}
 .cta .act{grid-column:9/13;align-self:end;display:grid;gap:16px}
-.cta p{color:#B9BBBC}
+.cta p{color:var(--cta-mute)}
 .btn{display:inline-flex;align-items:center;gap:10px;justify-self:start;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:14px 20px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 .btn:hover{background:var(--paper);color:var(--ink)}
 .btn.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -222,6 +223,22 @@ footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
 @media (max-width:800px){footer{grid-template-columns:1fr 1fr}}
 
 main{min-height:60vh}
+/* Black mode: chosen with the toggle in the header */
+:root[data-mode="black"]{
+  --paper:#111213;
+  --ink:#ECEDEB;
+  --mute:#9B9D9F;
+  --rule:#2D2F31;
+  --accent:#9DB4DE;
+  --panel:#1C1D1F;
+  --cta-mute:#4A4C4E;
+  color-scheme:dark;
+}
+.mode-toggle{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid transparent;color:inherit;padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.mode-toggle:hover{border-bottom-color:var(--ink)}
+.mode-toggle .dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+body,header{transition:background-color .25s,color .25s}
+
 </style>
 </head>
 <body>
@@ -234,6 +251,7 @@ main{min-height:60vh}
         <li><a href="#services" data-nav="services">Services</a></li>
         <li><a href="#studio" data-nav="studio">Studio</a></li>
         <li><a href="#contact" data-nav="contact">Contact</a></li>
+        <li><button class="mode-toggle" id="mode-toggle" type="button" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="lbl">Black</span></button></li>
       </ul>
     </nav>
   </div>
@@ -545,6 +563,23 @@ function fitMark(){
 fitMark();
 document.fonts && document.fonts.ready.then(fitMark);
 window.addEventListener("resize",fitMark);
+
+(function(){
+  const root=document.documentElement, btn=document.getElementById("mode-toggle");
+  function apply(mode){
+    if(mode==="black") root.setAttribute("data-mode","black"); else root.removeAttribute("data-mode");
+    const black=mode==="black";
+    btn.setAttribute("aria-pressed",black);
+    btn.querySelector(".lbl").textContent=black?"White":"Black";
+    btn.setAttribute("aria-label",black?"Switch to white background":"Switch to black background");
+  }
+  let saved=null; try{saved=localStorage.getItem("ata-mode")}catch(e){}
+  apply(saved==="black"?"black":"white");
+  btn.addEventListener("click",()=>{
+    const next=root.getAttribute("data-mode")==="black"?"white":"black";
+    apply(next); try{localStorage.setItem("ata-mode",next)}catch(e){}
+  });
+})();
 document.getElementById("yr").textContent = new Date().getFullYear();
 window.addEventListener("hashchange",route);
 route();
