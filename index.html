@@ -286,7 +286,7 @@ const PROJECTS = [
   {
     slug:"east-village-micro", name:"East Village Micro", location:"East Village, Manhattan",
     type:"Studio apartment", year:"2025", cover:1, hero:1,
-    scope:"Architecture, interiors, millwork",
+    styling:"Mira Evnine", scope:"Architecture, interiors, millwork",
     count:10, v:[0,1,1,0,0,1,1,1,1,1],
     text:[
       "A studio apartment planned to live like a much larger home.",
@@ -298,7 +298,7 @@ const PROJECTS = [
   {
     slug:"houk-gallery", name:"Houk Gallery", location:"Fifth Avenue, Manhattan",
     type:"Gallery interior", year:"2025", cover:1, hero:1,
-    scope:"Architecture, interiors",
+    styling:"Mira Evnine", scope:"Architecture, interiors",
     count:8, v:[0,0,1,1,0,0,0,1],
     text:[
       "A photography gallery and viewing room organized as a sequence of framed openings.",
@@ -347,6 +347,7 @@ function titleblock(p,i){
     <div><dt>Scope</dt><dd>${p.scope}</dd></div>
     <div><dt>${p.status?"Completion":"Completed"}</dt><dd>${p.year}${p.status?` · ${p.status}`:""}</dd></div>
     ${p.credit===false?"":`<div><dt>${p.credit?"Images":"Photography"}</dt><dd>${p.credit||"Alan Tansey"}</dd></div>`}
+    ${p.styling?`<div><dt>Styling</dt><dd>${p.styling}</dd></div>`:""}
   </dl>`;
 }
 
